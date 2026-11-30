@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Changed: lint toolchain eslint 10 and neostandard 0.14.1 (dev only, no code change).
 - **Changed (security): `newrelicConfig` hardened to match the posture pryv shipped in [pryv/open-pryv.io#116](https://github.com/pryv/open-pryv.io/issues/116).** Newly excluded: `request.uri`, `http.url`, `request.headers.host`, `request.headers.referer`, `request.headers.userAgent`. The URL is a first-class identifier channel on these APIs (usernames, event ids, attachment ids), and `host` carries the username as a subdomain in DNS-ful topologies.
 - **Fixed (security): `request.headers.x-*` matched nothing.** The agent camel-cases multi-word header names, so a hyphenated exclusion fails **silently**. Corrected to `request.headers.x*`. Low impact in practice (`allow_all_headers: false` limits collection), but the same class of defect is what let usernames reach the vendor upstream.
 - Added: `url_obfuscation` masking whole outbound paths (`^/.*` → `*`) in external segment/span **names**, the one surface attribute exclusion cannot reach. Shape-matching patterns are not sufficient: attachment filenames, user-chosen stream ids and webhook path segments all survive them.
