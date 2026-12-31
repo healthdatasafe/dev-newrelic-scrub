@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Security: ws 8.23.2 → 8.23.4 (dev), seccheck SS-2026-12-31-1 (GHSA-25qv-j4h4-x525, GHSA-8862-65x6-997w, GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-2xrw-5p2q-h55j). Lockfile only.
 - Security: lockfile updates for the dev tools' @grpc/grpc-js, brace-expansion, js-yaml, undici and ws (fixes the open advisories; dev only, no code change).
 - Changed: lint toolchain eslint 10 and neostandard 0.14.1 (dev only, no code change).
 - **Changed (security): `newrelicConfig` hardened to match the posture pryv shipped in [pryv/open-pryv.io#116](https://github.com/pryv/open-pryv.io/issues/116).** Newly excluded: `request.uri`, `http.url`, `request.headers.host`, `request.headers.referer`, `request.headers.userAgent`. The URL is a first-class identifier channel on these APIs (usernames, event ids, attachment ids), and `host` carries the username as a subdomain in DNS-ful topologies.
